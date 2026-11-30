@@ -1,0 +1,11 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Website Lead, Tech Stack & SEO Audit Output",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Audit results",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
