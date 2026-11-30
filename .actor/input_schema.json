@@ -1,0 +1,57 @@
+{
+    "title": "Website Lead, Tech Stack & SEO Audit Pack",
+    "description": "Paste website URLs and get contact details, tech stack, SEO issues and an outreach angle for each domain.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "Website URLs",
+            "type": "array",
+            "description": "Websites to audit. One URL per line. Missing http(s):// is added automatically. Each URL is audited once per run and each domain is charged at most once.",
+            "editor": "stringList",
+            "prefill": [
+                "https://thinklab898-bit.github.io",
+                "https://apify.com"
+            ],
+            "uniqueItems": true,
+            "sectionCaption": "Websites to audit",
+            "sectionDescription": "Works with any public site that serves HTML: company sites, Shopify/Wix/WordPress stores, agency portfolios, SaaS landing pages."
+        },
+        "checkContactPages": {
+            "title": "Crawl contact and about pages",
+            "type": "boolean",
+            "description": "Also fetch up to 5 linked /contact, /contact-us and /about pages (plus any contact-like links found on the homepage) to collect emails, phone numbers, social profiles and contact forms.",
+            "default": true,
+            "sectionCaption": "Audit options",
+            "sectionDescription": "Disable these to cut requests per domain to a single homepage fetch and make runs cheaper and faster."
+        },
+        "checkRobotsAndSitemap": {
+            "title": "Check robots.txt and sitemap.xml",
+            "type": "boolean",
+            "description": "Fetch /robots.txt and the first XML sitemap (from robots.txt or /sitemap.xml) to report technical SEO readiness.",
+            "default": true
+        },
+        "maxConcurrency": {
+            "title": "Max concurrent domains",
+            "type": "integer",
+            "description": "How many websites are processed in parallel. Higher is faster but more likely to hit rate limits on the target sites.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20,
+            "unit": "domains",
+            "sectionCaption": "Performance"
+        },
+        "timeoutSecs": {
+            "title": "Request timeout",
+            "type": "integer",
+            "description": "Per-request timeout in seconds. Slow or unreachable sites fail with a status=error record instead of stalling the run.",
+            "default": 15,
+            "minimum": 5,
+            "maximum": 60,
+            "unit": "seconds"
+        }
+    },
+    "required": [
+        "urls"
+    ]
+}

@@ -1,0 +1,65 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Lead overview",
+            "transformation": {
+                "fields": [
+                    "domain",
+                    "httpStatus",
+                    "leadScore",
+                    "emails",
+                    "phones",
+                    "hasContactForm",
+                    "techStack",
+                    "auditFlags",
+                    "outreachAngle"
+                ],
+                "desc": true
+            }
+        },
+        "contacts": {
+            "title": "Contacts",
+            "transformation": {
+                "fields": ["domain", "finalUrl", "emails", "phones", "socialLinks", "hasContactForm", "contactPagesChecked"]
+            }
+        },
+        "techStack": {
+            "title": "Tech stack",
+            "transformation": {
+                "fields": ["domain", "techStack", "techStackDetails", "analyticsIds"]
+            }
+        },
+        "seoAudit": {
+            "title": "SEO audit",
+            "transformation": {
+                "fields": [
+                    "domain",
+                    "seo.title",
+                    "seo.titleLength",
+                    "seo.metaDescriptionLength",
+                    "seo.h1Count",
+                    "seo.hasCanonical",
+                    "seo.hasOpenGraph",
+                    "seo.hasSchemaOrg",
+                    "seo.hasRobotsTxt",
+                    "seo.hasSitemapXml",
+                    "seo.responseTimeMs",
+                    "auditFlags"
+                ]
+            }
+        },
+        "errors": {
+            "title": "Errors and skips",
+            "transformation": {
+                "fields": ["status", "inputUrl", "finalUrl", "httpStatus", "errorType", "errorMessage"]
+            },
+            "filter": {
+                "field": "status",
+                "operator": "!=",
+                "value": "ok"
+            }
+        }
+    }
+}
