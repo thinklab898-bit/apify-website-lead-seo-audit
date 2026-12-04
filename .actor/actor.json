@@ -1,9 +1,9 @@
 {
     "actorSpecification": 1,
     "name": "website-lead-seo-audit",
-    "title": "Website Lead, Tech Stack & SEO Audit Pack",
+    "title": "Website Lead, Tech Stack & SEO Audit",
     "description": "Turn a list of website URLs into outreach-ready lead records: public emails, phones and social profiles, detected tech stack, technical SEO audit flags, a lead score and a suggested outreach angle. Pure HTTP, no browser, no proxies.",
-    "version": "1.0",
+    "version": "1.1",
     "buildTag": "latest",
     "usesStandbyMode": false,
     "minMemoryMbytes": 256,

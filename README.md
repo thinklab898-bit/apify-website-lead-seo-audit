@@ -1,8 +1,8 @@
-# Website Lead, Tech Stack & SEO Audit Pack
+# Website Lead, Tech Stack & SEO Audit
 
 Paste a list of website URLs and get **outreach-ready lead records**: verified public emails, phone numbers and social profiles, the site's tech stack, a technical SEO audit, a lead score, and a ready-to-use outreach angle — one clean JSON record per domain.
 
-No headless browser. No residential proxies. Just fast HTTP, so a run of 1,000 domains costs cents and finishes in minutes.
+No headless browser. No residential proxies. Just fast HTTP, so a run of 1,000 domains costs a few dollars and finishes in minutes.
 
 ## What you get for every domain
 
@@ -21,7 +21,68 @@ No headless browser. No residential proxies. Just fast HTTP, so a run of 1,000 d
 | `leadScore` | `84` | 0–100: how reachable the company is × how visible its fixable gaps are |
 | `outreachAngle` | *"allbirds.com is a Shopify site… Suggested angle: pitch schema markup and rich-results setup."* | A paragraph you can paste into a cold email or CRM |
 
-Failures never break the run: any unreachable, timed-out or non-HTML URL produces a record with `status: "error"`, an `errorType` and a human-readable `errorMessage` — and it is **not** charged.
+## Sample output
+
+A real dataset item from a run on `apify.com` (fields trimmed for readability):
+
+```json
+{
+  "status": "ok",
+  "inputUrl": "https://apify.com/",
+  "finalUrl": "https://apify.com/",
+  "domain": "apify.com",
+  "httpStatus": 200,
+  "responseTimeMs": 315,
+  "isHttps": true,
+  "emails": ["support@apify.com", "hello@apify.com"],
+  "phones": [],
+  "socialLinks": {
+    "github": "https://github.com/apify/crawlee",
+    "linkedin": "https://linkedin.com/company/apify",
+    "youtube": "https://www.youtube.com/apify",
+    "tiktok": "https://www.tiktok.com/@apifytech"
+  },
+  "hasContactForm": true,
+  "contactPagesChecked": [
+    "https://apify.com/",
+    "https://apify.com/about",
+    "https://apify.com/contact",
+    "https://apify.com/contact-sales",
+    "https://apify.com/contact-sales/demo",
+    "https://apify.com/contact-us"
+  ],
+  "techStack": ["Next.js", "Google Tag Manager", "HubSpot", "Intercom"],
+  "techStackDetails": [
+    { "name": "Next.js", "category": "JavaScript framework", "evidence": "/_next/" },
+    { "name": "Google Tag Manager", "category": "Tag manager", "evidence": "googletagmanager.com/gtm" },
+    { "name": "HubSpot", "category": "CRM & marketing", "evidence": "js.hs-scripts.com" },
+    { "name": "Intercom", "category": "Live chat", "evidence": "widget.intercom.io" }
+  ],
+  "analyticsIds": { "ga4": [], "universalAnalytics": [], "googleTagManager": ["GTM-MNGXGGB"], "metaPixel": [], "tiktokPixel": [], "hotjar": [] },
+  "seo": {
+    "title": "Apify: Marketplace of ready-to-run tools for AI",
+    "titleLength": 47,
+    "metaDescriptionLength": 143,
+    "h1Count": 1,
+    "h2Count": 11,
+    "hasCanonical": true,
+    "hasOpenGraph": true,
+    "hasSchemaOrg": true,
+    "hasViewportMeta": true,
+    "hasRobotsTxt": true,
+    "hasSitemapXml": true,
+    "lang": "en",
+    "wordCount": 1610,
+    "imageCount": 78,
+    "imagesMissingAlt": 0,
+    "responseTimeMs": 315
+  },
+  "auditFlags": [],
+  "leadScore": 55,
+  "outreachAngle": "apify.com is a Next.js site. No major on-page SEO issues detected, so lead with performance, content or conversion work. Directly reachable via 2 public email addresses, a contact form, social profiles (github, linkedin, tiktok, youtube). Suggested angle: pitch conversion-rate optimisation review. Lead score 55/100.",
+  "auditedAt": "2026-11-30T12:44:16+00:00"
+}
+```
 
 ## Perfect for
 
@@ -31,11 +92,21 @@ Failures never break the run: any unreachable, timed-out or non-HTML URL produce
 - **AI agents via MCP** that need a one-call tool returning structured company intelligence.
 - **Freelancers** checking a prospect's site in 10 seconds before a discovery call.
 
+## Common workflows
+
+**1. Agency prospect list with a technical hook.** Feed 500 domains from a directory scrape, keep records where `leadScore >= 70`, group by `techStack`, and send each segment the angle already written in `outreachAngle` (for example "pitch schema markup" to Shopify stores without structured data).
+
+**2. Find stores on a specific platform.** Audit an e-commerce list and filter `techStack` for `Shopify`, `WooCommerce`, `Wix` or `Webflow`. `analyticsIds` tells you which of them have real tracking set up and which are running on a bare page — the second group buys measurement work.
+
+**3. Weekly re-audit of existing clients.** Schedule a run over your client domains every Monday, diff `auditFlags` against last week's dataset, and alert only when a new fixable issue appears (missing canonical, images without alt text, schema.org dropped).
+
+**4. Before a discovery call.** Paste one URL into the pre-filled form, press Start, and read the record in under a minute.
+
 ## Quick start
 
 ```json
 {
-  "urls": ["https://thinklab898-bit.github.io", "https://apify.com"],
+  "urls": ["https://apify.com", "https://example.com"],
   "checkContactPages": true,
   "checkRobotsAndSitemap": true,
   "maxConcurrency": 5,
@@ -47,71 +118,25 @@ Failures never break the run: any unreachable, timed-out or non-HTML URL produce
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `urls` | array of strings | – (required) | Websites to audit. `http(s)://` is added when missing. Duplicate domains are audited once. |
-| `checkContactPages` | boolean | `true` | Also fetch up to 5 linked contact/about pages to enrich emails, phones, socials and forms. |
+| `urls` | array of strings | pre-filled with `https://apify.com`, `https://example.com` | Websites to audit. `http(s)://` is added when missing. Duplicate domains are audited once. |
+| `checkContactPages` | boolean | `true` | Also fetch up to 5 linked contact/about pages to enrich emails, phones, socials and forms. Turn it off for one request per domain. |
 | `checkRobotsAndSitemap` | boolean | `true` | Fetch `/robots.txt` and the first XML sitemap for technical SEO readiness. |
 | `maxConcurrency` | integer (1–20) | `5` | Domains processed in parallel. |
 | `timeoutSecs` | integer (5–60) | `15` | Per-request timeout. |
 
-## Sample output
+### Output
 
-```json
-{
-  "status": "ok",
-  "inputUrl": "https://www.allbirds.com/",
-  "finalUrl": "https://www.allbirds.com/",
-  "domain": "allbirds.com",
-  "httpStatus": 200,
-  "responseTimeMs": 386,
-  "isHttps": true,
-  "emails": ["help@allbirds.com"],
-  "phones": ["+14243638064"],
-  "socialLinks": {
-    "instagram": "https://www.instagram.com/allbirds",
-    "facebook": "https://www.facebook.com/weareallbirds",
-    "x": "https://twitter.com/allbirds",
-    "tiktok": "https://www.tiktok.com/@weareallbirds",
-    "youtube": "https://www.youtube.com/channel/UCnGErLCau5qNJ0Xwe6uEyTw"
-  },
-  "hasContactForm": true,
-  "contactPagesChecked": ["https://www.allbirds.com/", "https://www.allbirds.com/help"],
-  "techStack": ["Shopify", "Google Tag Manager", "Tailwind CSS"],
-  "techStackDetails": [
-    { "name": "Shopify", "category": "E-commerce platform", "evidence": "cdn.shopify.com" },
-    { "name": "Google Tag Manager", "category": "Tag manager", "evidence": "googletagmanager.com/gtm" }
-  ],
-  "analyticsIds": { "ga4": [], "universalAnalytics": [], "googleTagManager": ["GTM-XXXXXXX"], "metaPixel": [], "tiktokPixel": [], "hotjar": [] },
-  "seo": {
-    "title": "Allbirds: Comfortable, Sustainable Shoes & Apparel",
-    "titleLength": 51,
-    "metaDescription": "…",
-    "metaDescriptionLength": 148,
-    "h1Count": 1,
-    "h1": "Your next favorite shoes",
-    "h2Count": 9,
-    "hasCanonical": true,
-    "hasOpenGraph": true,
-    "hasSchemaOrg": false,
-    "hasViewportMeta": true,
-    "hasRobotsTxt": true,
-    "robotsTxtUrl": "https://www.allbirds.com/robots.txt",
-    "hasSitemapXml": true,
-    "sitemapUrl": "https://www.allbirds.com/sitemap.xml",
-    "sitemapUrlsInRobots": 1,
-    "lang": "en",
-    "wordCount": 1240,
-    "imageCount": 41,
-    "imagesMissingAlt": 3,
-    "responseTimeMs": 386
-  },
-  "auditFlags": ["no-schema-org", "images-missing-alt"],
-  "leadScore": 84,
-  "outreachAngle": "allbirds.com is a Shopify site. 2 fixable SEO/technical issues, top ones: no schema.org structured data, images without alt text. Directly reachable via 1 public email address, a phone number, a contact form, social profiles (facebook, instagram, tiktok, x, youtube). Suggested angle: pitch schema markup and rich-results setup. Lead score 84/100.",
-  "auditedAt": "2026-11-30T12:37:57+00:00"
-}
-```
+One JSON object per input URL in the default dataset. Every record has a `status`:
 
-Errors and skipped URLs look like this:
+- `ok` — the page was fetched, parsed and audited (charged).
+- `error` — the URL could not be audited (not charged).
+- `skipped` — the URL was not attempted because the run's maximum charge was reached (not charged).
+
+A `RUN_SUMMARY` record in the key-value store holds run totals: URLs submitted, audited, failed and skipped, domains charged, average response time, and how many leads had an email, phone or contact form.
+
+## Errors and skips
+
+Failures never break the run. They look like this:
 
 ```json
 {
@@ -128,8 +153,6 @@ Errors and skipped URLs look like this:
 
 `errorType` is one of `invalid-url`, `timeout`, `too-many-redirects`, `network-error`, `http-status`, `not-html`, `parse-error`, `unexpected-error`, or `charge-limit-reached` (for `status: "skipped"`).
 
-A `RUN_SUMMARY` record in the key-value store holds run totals: URLs audited, failed and skipped, domains charged, average response time, and how many leads had an email, phone or contact form.
-
 ## Lead score
 
 `leadScore` = reachability + opportunity, capped at 100:
@@ -142,17 +165,23 @@ A `RUN_SUMMARY` record in the key-value store holds run totals: URLs audited, fa
 
 Roughly: **70+** hot (easy to reach, visible gaps), **40–69** warm, **under 40** cold or already well-optimised. It is a heuristic, not a verified buying-intent signal.
 
-## Pricing: pay per event
+## Pricing
 
-This Actor is built for **pay-per-event** pricing with a single event: **`domain-audited`**.
+Pay per event. One event, **`domain-audited`**, is charged per domain that is successfully fetched, parsed and pushed to the dataset:
 
-- One event is charged per domain that is successfully fetched, parsed and pushed to the dataset.
-- Failed, invalid, non-HTML and skipped URLs are free.
-- Charging calls are idempotency-keyed per domain, and the Actor stops early with `status: "skipped"` records once your run's charge limit is reached.
+| Plan | Price per 1,000 audited domains |
+| --- | --- |
+| Free | $10.00 |
+| Starter (Bronze discount, 10% off) | $9.00 |
+| Scale (Silver discount, 20% off) | $8.00 |
+| Business (Gold discount, 30% off) | $7.00 |
 
-To enable it, open the Actor in Apify Console → **Publication → Monetization**, choose *Pay per event*, and add an event named exactly `domain-audited`. Without that configuration the Actor still runs normally — charges are simply ignored (this is what you see in local runs).
+- That is **$0.01 per audited domain** on the Free plan.
+- Failed, invalid, non-HTML and skipped URLs are not charged. Each domain is charged at most once per run, even if it appears twice.
+- The Actor respects the maximum charge per run (`maxTotalChargeUsd`): once the limit is reached, the remaining URLs are returned as `status: "skipped"` with `errorType: "charge-limit-reached"` instead of spending more.
+- The `apify-actor-start` event costs $0.00005 per run, and platform usage costs are included in the price.
 
-## Use it from an AI agent (MCP)
+## Use it with an AI agent (MCP)
 
 The Actor has no permissions and no special requirements, so it is available through the [Apify MCP server](https://mcp.apify.com):
 
@@ -162,12 +191,12 @@ https://mcp.apify.com
 
 Add that URL to Claude, Cursor, VS Code or any MCP client, authorize with your Apify account, and ask e.g. *"Audit allbirds.com and hubspot.com and tell me which is the better SEO lead."* The agent discovers and runs this Actor as a tool.
 
-## Use it from n8n, Make or your own code
+## Use it with n8n, Make or your own code
 
 Synchronous run that returns dataset items directly:
 
 ```bash
-curl -X POST "https://api.apify.com/v2/acts/YOUR_USERNAME~website-lead-seo-audit/run-sync-get-dataset-items?token=YOUR_TOKEN" \
+curl -X POST "https://api.apify.com/v2/acts/thinklab898~apify-website-lead-seo-audit/run-sync-get-dataset-items?token=YOUR_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"urls": ["https://example.com"], "checkContactPages": true}'
 ```
@@ -202,8 +231,13 @@ apify run            # or: python -m src
 
 Run `python -m src` from this directory; the input is read from `storage/key_value_stores/default/INPUT.json` and results land in `storage/datasets/default/`.
 
-## Version
+## Version and changelog
 
-`1.0` — website lead + tech stack + SEO audit, pure HTTP, pay-per-event ready.
+Current version: **1.1** (2026-12-04).
+
+- **1.1** — Pre-filled example input (`https://apify.com`, `https://example.com`) so the Actor runs successfully in one click; verified sample output and pricing table in this README; Store discounts for Starter/Scale/Business.
+- **1.0** — Initial release: contact scraping, tech stack detection, technical SEO audit, lead score and outreach angle, pure HTTP, pay-per-event ready.
+
+Build numbers (`0.0.x`) shown in Apify Console are assigned by the build system to each build of this source; the version above is the Actor's own.
 
 Licensed under the MIT License (see `LICENSE`).

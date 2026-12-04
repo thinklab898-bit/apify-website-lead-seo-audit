@@ -1,17 +1,17 @@
 {
-    "title": "Website Lead, Tech Stack & SEO Audit Pack",
-    "description": "Paste website URLs and get contact details, tech stack, SEO issues and an outreach angle for each domain.",
+    "title": "Website Lead, Tech Stack & SEO Audit",
+    "description": "Paste website URLs and get contact details, tech stack, SEO audit flags, a lead score and an outreach angle for each domain.",
     "type": "object",
     "schemaVersion": 1,
     "properties": {
         "urls": {
             "title": "Website URLs",
             "type": "array",
-            "description": "Websites to audit. One URL per line. Missing http(s):// is added automatically. Each URL is audited once per run and each domain is charged at most once.",
+            "description": "Websites to audit. One URL per line. Missing http(s):// is added automatically. Each domain is audited and charged at most once per run, and failed URLs are free.",
             "editor": "stringList",
             "prefill": [
-                "https://thinklab898-bit.github.io",
-                "https://apify.com"
+                "https://apify.com",
+                "https://example.com"
             ],
             "uniqueItems": true,
             "sectionCaption": "Websites to audit",
