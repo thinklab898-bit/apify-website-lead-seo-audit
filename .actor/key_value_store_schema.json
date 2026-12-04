@@ -1,0 +1,12 @@
+{
+    "actorKeyValueStoreSchemaVersion": 1,
+    "title": "Website Lead, Tech Stack & SEO Audit run summary",
+    "description": "Run totals written by the Actor after every run.",
+    "collections": {
+        "runSummary": {
+            "title": "Run summary",
+            "description": "Totals for the run: URLs submitted, audited, failed and skipped, domains charged, average response time and lead quality counts.",
+            "key": "RUN_SUMMARY"
+        }
+    }
+}
